@@ -171,8 +171,8 @@ fun VodScreen(vm: MainViewModel, tab: OttTab, classic: Boolean = false, onHome: 
                     }
                 }
             }
-            if (resume.isNotEmpty()) item(key = "resume") { RowOf("Seguir viendo", resume, acc, font) { detail = it } }
-            items(rows, key = { it.first }) { (g, list) -> RowOf(g, list, acc, font) { detail = it } }
+            if (resume.isNotEmpty()) item(key = "resume") { RowOf("Seguir viendo", resume, acc, font, vs.str("titles", "focus")) { detail = it } }
+            items(rows, key = { it.first }) { (g, list) -> RowOf(g, list, acc, font, vs.str("titles", "focus")) { detail = it } }
             item { Box(Modifier.height(40.dp)) }
         }
     }
@@ -197,11 +197,11 @@ private fun nextEp(vm: MainViewModel, eps: List<Ep>): Ep {
     return partial ?: eps.first()
 }
 
-@Composable private fun RowOf(title: String, list: List<Entry>, acc: Color, font: FontFamily, onOpen: (Entry) -> Unit) {
+@Composable private fun RowOf(title: String, list: List<Entry>, acc: Color, font: FontFamily, titleMode: String, onOpen: (Entry) -> Unit) {
     Column {
         Text(title, color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold, fontFamily = font, modifier = Modifier.padding(start = 8.dp, bottom = 12.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(8.dp)) {
-            items(list.take(150), key = { it.ch.id }) { e -> Poster(e, acc, font, Modifier.size(210.dp, 315.dp), vs.str("titles", "focus")) { onOpen(e) } }
+            items(list.take(150), key = { it.ch.id }) { e -> Poster(e, acc, font, Modifier.size(210.dp, 315.dp), titleMode) { onOpen(e) } }
         }
     }
 }

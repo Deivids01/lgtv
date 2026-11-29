@@ -279,7 +279,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         allLive.value = allLive.value.filterNot { it.sourceId == "panel" }
                         allVod.value = allVod.value.filterNot { it.sourceId == "panel" }
                         if (sourceFilter.value == "panel") setSourceFilter("all") else applyFilter()
-                        panelError.value = failure.message ?: "La cuenta o el dispositivo ya no están autorizados."
+                        panelError.value = failure?.message ?: "La cuenta o el dispositivo ya no están autorizados."
                         if (screen != Screen.Login) screen = Screen.Login
                         break
                     }
